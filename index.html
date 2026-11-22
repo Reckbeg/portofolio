@@ -394,10 +394,107 @@
       align-self: center;
     }
 
-    .hero-shot img {
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-      object-position: left top;
+    /* Ledger rule: the 2px ink line on top of list blocks; draws in on reveal. */
+    .ruled {
+      position: relative;
+    }
+
+    .ruled::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: var(--ink);
+      content: "";
+      transform-origin: left;
+    }
+
+    /* Hero workbook: an HTML copy of the real Attendance Tracker sample rows.
+       Its mint and amber come from the workbook itself, not the site palette. */
+    .workbook-demo {
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .wb-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wb-title {
+      margin: 0 0 2px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .wb-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+    }
+
+    .wb-body {
+      padding: 14px 20px 20px;
+    }
+
+    .wb-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.74rem;
+      line-height: 1.25;
+    }
+
+    .wb-table th,
+    .wb-table td {
+      padding: 7px 4px;
+      border: 1px solid #c9d6e0;
+      text-align: center;
+    }
+
+    .wb-table thead th {
+      background: #cdf7ee;
+      font-weight: 750;
+    }
+
+    .wb-table thead th span {
+      display: block;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .wb-table .wb-name-col {
+      width: 28%;
+      text-align: left;
+      padding-left: 8px;
+    }
+
+    .wb-table tbody th {
+      padding-left: 8px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .wb-table .wb-weekend {
+      background: #fdf0c4;
+    }
+
+    .wb-table thead .wb-weekend {
+      background: #fbe6a2;
+    }
+
+    .wb-table td[data-status="Off"] {
+      color: var(--ink-muted);
+    }
+
+    .wb-table td[data-status="Leave"],
+    .wb-table td[data-status="Sick"] {
+      font-weight: 750;
     }
 
     .workbook-proof {
@@ -466,7 +563,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       margin: 0 0 clamp(36px, 5vw, 56px);
-      border-top: 2px solid var(--ink);
+      padding-top: 2px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -615,7 +712,7 @@
     .experience-list {
       margin: 0;
       padding: 0;
-      border-top: 2px solid var(--ink);
+      padding-top: 2px;
       list-style: none;
     }
 
@@ -674,8 +771,7 @@
       display: grid;
       grid-template-columns: minmax(170px, 0.3fr) minmax(0, 0.7fr);
       gap: clamp(28px, 6vw, 72px);
-      padding-block: 24px;
-      border-top: 2px solid var(--ink);
+      padding-block: 26px 24px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -801,6 +897,26 @@
       transition-delay: 110ms;
     }
 
+    .motion-ready .ruled::before {
+      transform: scaleX(0);
+    }
+
+    .motion-ready .is-visible .ruled::before,
+    .motion-ready .ruled.is-visible::before {
+      transform: scaleX(1);
+      transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+    }
+
+    /* Status cells fill date by date, the way attendance is entered. */
+    .motion-ready .wb-status {
+      opacity: 0;
+    }
+
+    .motion-ready .is-filled .wb-status {
+      opacity: 1;
+      transition: opacity 200ms ease var(--fill-delay, 0ms);
+    }
+
     @media (max-width: 1080px) {
       .hero-grid {
         grid-template-columns: minmax(0, 0.95fr) minmax(430px, 1.05fr);
@@ -813,6 +929,10 @@
 
       .case-facts {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .wb-wide {
+        display: none;
       }
 
       .fact:nth-child(3) {
@@ -927,10 +1047,6 @@
         width: 100%;
       }
 
-      .hero-shot img {
-        aspect-ratio: 5 / 4;
-      }
-
       .section {
         padding-block: 64px;
       }
@@ -943,6 +1059,32 @@
       }
 
       .case-facts {
+        display: none;
+      }
+
+      /* Phones: four dates so "Present" fits without breaking mid-word. */
+      .wb-head {
+        padding: 16px 14px 12px;
+      }
+
+      .wb-body {
+        padding: 12px 12px 14px;
+      }
+
+      .wb-table {
+        font-size: 0.72rem;
+      }
+
+      .wb-table th,
+      .wb-table td {
+        padding-inline: 2px;
+      }
+
+      .wb-table .wb-name-col {
+        width: 32%;
+      }
+
+      .wb-md {
         display: none;
       }
 
@@ -1056,10 +1198,81 @@
         </div>
 
         <figure class="hero-shot reveal" data-reveal>
-          <div class="product-shot">
-            <img src="assets/projects/peoplesheet-workbook.png" width="1512" height="514" alt="PeopleSheet attendance tracker workbook, showing employee rows, date columns, and weekend bands" loading="eager" decoding="async" fetchpriority="high">
+          <div class="workbook-demo" data-workbook>
+            <div class="wb-head">
+              <p class="wb-title">Attendance tracker</p>
+              <p class="wb-sub">Change the month in Setup and the date columns follow.</p>
+            </div>
+            <div class="wb-body">
+              <table class="wb-table" aria-label="Sample rows from the PeopleSheet Attendance Tracker">
+                <thead>
+                  <tr>
+                    <th scope="col" class="wb-name-col">Employee</th>
+                    <th scope="col" class="wb-weekend">01<span>Sat</span></th>
+                    <th scope="col" class="wb-weekend">02<span>Sun</span></th>
+                    <th scope="col">03<span>Mon</span></th>
+                    <th scope="col">04<span>Tue</span></th>
+                    <th scope="col" class="wb-md">05<span>Wed</span></th>
+                    <th scope="col" class="wb-wide">06<span>Thu</span></th>
+                    <th scope="col" class="wb-wide">07<span>Fri</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Dina Prasetya</th>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status wb-md" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rafi Mahendra</th>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status wb-md" data-status="Leave">Leave</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sari Wulandari</th>
+                    <td class="wb-weekend wb-status" data-status="Sick">Sick</td>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status wb-md" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Sick">Sick</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Budi Santoso</th>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status wb-md" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Maya Anggraini</th>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-weekend wb-status" data-status="Present">Present</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status" data-status="Off">Off</td>
+                    <td class="wb-status wb-md" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                    <td class="wb-wide wb-status" data-status="Present">Present</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <figcaption>PeopleSheet Attendance Tracker. The full workbook is in the case below.</figcaption>
+          <figcaption>Sample rows from the PeopleSheet Attendance Tracker. The full workbook is in the case below.</figcaption>
         </figure>
       </div>
     </section>
@@ -1071,7 +1284,7 @@
           <p>Free Indonesian HR spreadsheet templates for small teams that need practical structure before a full HRIS.</p>
         </header>
 
-        <dl class="case-facts reveal" data-reveal>
+        <dl class="case-facts ruled reveal" data-reveal>
           <div class="fact">
             <dt>Type</dt>
             <dd>Free HR template library</dd>
@@ -1145,7 +1358,7 @@
         <section class="profile-column reveal" data-reveal aria-labelledby="approach-title">
           <h2 id="approach-title">Approach</h2>
           <p class="profile-intro">I map the repeated work, then choose the smallest fix the team can maintain.</p>
-          <ul class="principles">
+          <ul class="principles ruled">
             <li>
               <strong>Map the work</strong>
               <span>Make ownership, handoffs, and decision points visible.</span>
@@ -1164,7 +1377,7 @@
         <section class="profile-column reveal" data-reveal aria-labelledby="experience-title">
           <h2 id="experience-title">Experience</h2>
           <p class="profile-intro">Hands-on HR operations across education, startup, and technology environments.</p>
-          <div class="experience-list">
+          <div class="experience-list ruled">
             <article class="experience-item">
               <div class="experience-date">2024-present</div>
               <div class="experience-role">
@@ -1194,7 +1407,7 @@
       <div class="shell other-work reveal" data-reveal>
         <h2 id="other-work-title">Also maintained</h2>
         <p>A reference for Indonesian workers and HR operators.</p>
-        <article class="work-record">
+        <article class="work-record ruled">
           <h3>Hakmu</h3>
           <div>
             <p>Hakmu gathers official legal sources on contracts, termination, THR, leave, overtime, wages, BPJS, and workplace safety. It is a general reference, not legal advice.</p>
@@ -1262,6 +1475,24 @@
             item.classList.add('is-visible');
           });
         });
+
+        var workbook = document.querySelector('[data-workbook]');
+        if (workbook) {
+          // Fill column by column (one date at a time, every employee), like daily entry.
+          var rowsInBody = workbook.querySelectorAll('tbody tr');
+          Array.prototype.forEach.call(rowsInBody, function (row, rowIndex) {
+            Array.prototype.forEach.call(row.querySelectorAll('.wb-status'), function (cell, colIndex) {
+              var order = colIndex * rowsInBody.length + rowIndex;
+              cell.style.setProperty('--fill-delay', (450 + order * 40) + 'ms');
+            });
+          });
+          // Two frames so the hidden state is painted before the fill transition starts.
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              workbook.classList.add('is-filled');
+            });
+          });
+        }
 
         window.addEventListener('hashchange', revealAll);
         window.addEventListener('keydown', function (event) {
