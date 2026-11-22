@@ -199,6 +199,8 @@
       color: var(--ink);
     }
 
+    .desktop-nav a:hover::after,
+    .mobile-nav-list a:hover::after,
     .desktop-nav a[aria-current="location"]::after,
     .mobile-nav-list a[aria-current="location"]::after {
       opacity: 1;
@@ -307,15 +309,6 @@
       max-width: 590px;
     }
 
-    .eyebrow {
-      margin: 0 0 15px;
-      color: var(--accent-dark);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-    }
-
     h1 {
       max-width: none;
       margin-bottom: 22px;
@@ -402,9 +395,9 @@
     }
 
     .hero-shot img {
-      aspect-ratio: 6 / 5;
+      aspect-ratio: 3 / 2;
       object-fit: cover;
-      object-position: top center;
+      object-position: left top;
     }
 
     .workbook-proof {
@@ -605,6 +598,7 @@
 
     .text-link:hover {
       color: var(--ink);
+      text-decoration-thickness: 3px;
     }
 
     .profile-grid {
@@ -807,10 +801,6 @@
       transition-delay: 110ms;
     }
 
-    .motion-ready .hero-copy .hero-enter:nth-child(4).is-visible {
-      transition-delay: 160ms;
-    }
-
     @media (max-width: 1080px) {
       .hero-grid {
         grid-template-columns: minmax(0, 0.95fr) minmax(430px, 1.05fr);
@@ -918,10 +908,6 @@
         padding-block: 36px 48px;
       }
 
-      .eyebrow {
-        margin-bottom: 10px;
-      }
-
       h1 {
         margin-bottom: 17px;
         font-size: clamp(2.65rem, 12vw, 3.55rem);
@@ -942,7 +928,7 @@
       }
 
       .hero-shot img {
-        aspect-ratio: 6 / 5;
+        aspect-ratio: 5 / 4;
       }
 
       .section {
@@ -1061,7 +1047,6 @@
     <section class="hero" id="top" data-nav="" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-enter">HR Operations and Systems</p>
           <h1 class="hero-enter" id="hero-title">HR operations, made workable.</h1>
           <p class="hero-lede hero-enter">I turn recurring HR work into clear workflows and lightweight tools that people teams can maintain.</p>
           <div class="button-row hero-enter">
@@ -1072,9 +1057,9 @@
 
         <figure class="hero-shot reveal" data-reveal>
           <div class="product-shot">
-            <img src="assets/projects/peoplesheet.png" width="1440" height="1200" alt="PeopleSheet homepage showing free Indonesian HR templates for payroll, leave, attendance, and tax" loading="eager" decoding="async" fetchpriority="high">
+            <img src="assets/projects/peoplesheet-workbook.png" width="1512" height="514" alt="PeopleSheet attendance tracker workbook, showing employee rows, date columns, and weekend bands" loading="eager" decoding="async" fetchpriority="high">
           </div>
-          <figcaption>PeopleSheet offers nine free XLSX templates for Indonesian HR work.</figcaption>
+          <figcaption>PeopleSheet Attendance Tracker. The full workbook is in the case below.</figcaption>
         </figure>
       </div>
     </section>
@@ -1100,8 +1085,8 @@
             <dd>Indonesian HR spreadsheets</dd>
           </div>
           <div class="fact">
-            <dt>Access</dt>
-            <dd>Nine free XLSX templates</dd>
+            <dt>Templates</dt>
+            <dd>Nine, free to download</dd>
           </div>
         </dl>
 
@@ -1121,7 +1106,7 @@
           <section class="case-block reveal" data-reveal aria-labelledby="built-title">
             <h3 id="built-title">What I built</h3>
             <div>
-              <p>Nine downloadable XLSX templates covering payroll, leave, attendance, tax, THR, BPJS, performance, employee data, overtime, and turnover.</p>
+              <p>One template each for attendance, leave, PPh 21 tax, THR, BPJS contributions, overtime, performance reviews, employee master data, and turnover.</p>
               <ul class="access-list">
                 <li>Free XLSX files for Excel 2016+ and Google Sheets.</li>
                 <li>Direct access with no login or registration.</li>
@@ -1207,8 +1192,8 @@
 
     <section class="section" id="other-work" data-nav="" aria-labelledby="other-work-title">
       <div class="shell other-work reveal" data-reveal>
-        <h2 id="other-work-title">Other work</h2>
-        <p>A maintained reference for Indonesian workers and HR operators.</p>
+        <h2 id="other-work-title">Also maintained</h2>
+        <p>A reference for Indonesian workers and HR operators.</p>
         <article class="work-record">
           <h3>Hakmu</h3>
           <div>
