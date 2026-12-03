@@ -40,7 +40,7 @@ A 2px ink rule on top of every list-like block (case facts, principles, experien
 
 ## Imagery
 
-Only real work. The hero is an HTML table copying the sample rows of the actual PeopleSheet Attendance Tracker (names, departments, and statuses as shipped in the template). HTML instead of a screenshot keeps it legible on phones and lets it animate. It shows dates 01 to 07 above 1080px, 01 to 05 down to 600px, and 01 to 04 on phones, so every status fits on one line. The full workbook screenshot stays in the PeopleSheet case. If the template's sample rows change, update the table. No illustrations, stock photos, avatars, or invented metrics.
+Only real work. The hero is an HTML table copying the sample rows of the actual PeopleSheet Attendance Tracker (names, dates, and statuses as shipped in the template). HTML instead of a screenshot keeps it legible on phones and lets it animate. It shows dates 01 to 07 above 1080px, 01 to 05 down to 600px, and 01 to 04 on phones, so every status fits on one line. The full workbook screenshot stays in the PeopleSheet case. If the template's sample rows change, update the table. No illustrations, stock photos, avatars, or invented metrics.
 
 ## Motion
 
