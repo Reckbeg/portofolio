@@ -1,3 +1,5 @@
+# Security headers for Cloudflare Pages / Netlify only.
+# GitHub Pages ignores _headers; CSP and Referrer-Policy are also set via <meta> tags in index.html.
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
